@@ -68,6 +68,11 @@ if ( ! function_exists( 'd4p_is_bbpress' ) ) {
 	function d4p_is_bbpress() {
 		$is = d4p_has_bbpress() && is_bbpress();
 
+		/**
+		 * Filters whether the current request is for a bbPress page.
+		 *
+		 * @param bool $is Whether bbPress is active and the current page is a bbPress page.
+		 */
 		return apply_filters( 'd4p_is_bbpress', $is );
 	}
 }

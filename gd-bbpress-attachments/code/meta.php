@@ -131,7 +131,7 @@ class GDATTAdminMeta {
 	}
 
 	public function admin_post_columns( $columns ) {
-		$admin_count_image_url    = GDBBPRESSATTACHMENTS_URL . 'css/gfx/attachment.png';
+		$admin_count_image_url    = GDBBPRESSATTACHMENTS_URL . 'build/images/attachment.png';
 		$columns['gdbbatt_count'] = '<img src="' . esc_url( $admin_count_image_url ) . '" width="16" height="12" alt="' . esc_attr__( 'Attachments', 'gd-bbpress-attachments' ) . '" title="' . esc_html__( 'Attachments', 'gd-bbpress-attachments' ) . '" />'; //phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
 
 		return $columns;

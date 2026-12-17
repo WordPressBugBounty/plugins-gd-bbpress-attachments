@@ -73,11 +73,8 @@ class GDATTFront {
 	}
 
 	public function register_scripts_and_styles() : void {
-		$debug = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG;
-		$files = 'front' . ( $debug ? '' : '.min' );
-
-		wp_register_style( 'gdatt-attachments', GDBBPRESSATTACHMENTS_URL . 'css/' . $files . '.css', array(), GDBBPRESSATTACHMENTS_VERSION );
-		wp_register_script( 'gdatt-attachments', GDBBPRESSATTACHMENTS_URL . 'js/' . $files . '.js', array( 'jquery' ), GDBBPRESSATTACHMENTS_VERSION, true );
+		wp_register_style( 'gdatt-attachments', GDBBPRESSATTACHMENTS_URL . 'build/front.css', array(), GDBBPRESSATTACHMENTS_VERSION );
+		wp_register_script( 'gdatt-attachments', GDBBPRESSATTACHMENTS_URL . 'build/front.js', array( 'jquery' ), GDBBPRESSATTACHMENTS_VERSION, true );
 	}
 
 	public function include_scripts_and_styles() : void {
@@ -123,10 +120,22 @@ class GDATTFront {
 		$uploads  = array();
 		$revision = false;
 
+		/**
+		 * Filters whether the current user can upload attachments in the forum.
+		 *
+		 * @param bool $allowed Whether the current user has permission to upload attachments.
+		 * @param int $forum_id Forum ID.
+		 */
 		if ( ! apply_filters( 'd4p_bbpressattchment_allow_upload', GDATTCore::instance()->is_user_allowed(), $forum_id ) ) {
 			return;
 		}
 
+		/**
+		 * Filters whether attachments are enabled for the forum.
+		 *
+		 * @param bool $enabled Whether attachments are enabled for the forum.
+		 * @param int $forum_id Forum ID.
+		 */
 		if ( ! apply_filters( 'd4p_bbpressattchment_forum_enabled', GDATTCore::instance()->enabled_for_forum( $forum_id ), $forum_id ) ) {
 			return;
 		}
@@ -316,6 +325,12 @@ class GDATTFront {
 			$content .= '<h6>' . esc_html__( 'Attachments', 'gd-bbpress-attachments' ) . ':</h6>';
 
 			if ( ! is_user_logged_in() && GDATTCore::instance()->is_hidden_from_visitors() ) {
+				/**
+				 * Filters the login URL in the notice shown when attachments are hidden from visitors.
+				 *
+				 * @param string $login_url Login URL with a redirect back to the current page.
+				 * @param WP_Post $post Topic or reply whose attachments are being displayed.
+				 */
 				$login_url = apply_filters( 'd4p_bbpressattchment_login_url', wp_login_url( get_permalink() ), $post );
 
 				/* translators: 1: Replaced with Login URL. */
@@ -490,16 +505,34 @@ class GDATTFront {
 	public function embed_form() : void {
 		$forum_id = d4p_get_forum_id();
 
+		/**
+		 * Filters whether the current user can upload attachments in the forum.
+		 *
+		 * @param bool $allowed Whether the current user has permission to upload attachments.
+		 * @param int $forum_id Forum ID.
+		 */
 		$can_upload = apply_filters( 'd4p_bbpressattchment_allow_upload', GDATTCore::instance()->is_user_allowed(), $forum_id );
 		if ( ! $can_upload ) {
 			return;
 		}
 
+		/**
+		 * Filters whether attachments are enabled for the forum.
+		 *
+		 * @param bool $enabled Whether attachments are enabled for the forum.
+		 * @param int $forum_id Forum ID.
+		 */
 		$is_enabled = apply_filters( 'd4p_bbpressattchment_forum_enabled', GDATTCore::instance()->enabled_for_forum( $forum_id ), $forum_id );
 		if ( ! $is_enabled ) {
 			return;
 		}
 
+		/**
+		 * Filters the maximum attachment size displayed in the upload form, in kilobytes.
+		 *
+		 * @param int|string $file_size Maximum attachment size in kilobytes.
+		 * @param int $forum_id Forum ID.
+		 */
 		$file_size = apply_filters( 'd4p_bbpressattchment_max_file_size', GDATTCore::instance()->get_file_size( false, $forum_id ), $forum_id );
 
 		include( GDBBPRESSATTACHMENTS_PATH . 'forms/uploader.php' );

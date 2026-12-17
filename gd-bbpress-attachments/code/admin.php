@@ -30,7 +30,7 @@ class GDATTAdmin {
 		$admin_plugin = $_page === 'gdbbpress_attachments';
 
 		if ( $admin_plugin ) {
-			wp_enqueue_style( 'gd-bbpress-attachments', GDBBPRESSATTACHMENTS_URL . "css/admin.css", array(), GDBBPRESSATTACHMENTS_VERSION );
+			wp_enqueue_style( 'gd-bbpress-attachments', GDBBPRESSATTACHMENTS_URL . 'build/admin.css', array(), GDBBPRESSATTACHMENTS_VERSION );
 
 			if ( $_tab === 'tools' ) {
 				if ( ! empty( $_action ) ) {

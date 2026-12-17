@@ -6,9 +6,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class GDATTDefaults {
 	public array $default_options = array(
-		'version'                      => '5.0.1',
-		'date'                         => '2026.11.13.',
-		'build'                        => 5010,
+		'version'                      => '5.1',
+		'date'                         => '2026.12.17.',
+		'build'                        => 5100,
 		'status'                       => 'Stable',
 		'product_id'                   => 'gd-bbpress-attachments',
 		'edition'                      => 'free',

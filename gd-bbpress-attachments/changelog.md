@@ -2,6 +2,11 @@
 
 ## Changelog
 
+### Version: 5.1 (2026.12.17)
+* **new** tested with WordPress up to 7.2
+* **new** reorganized CSS/JS files and build process
+* **edit** document plugin actions and filters in the source code
+
 ### Version: 5.0.1 (2026.11.13)
 * **edit** restrict attachment deletion and detachment to the specified topic or reply
 * **fix** empty attachment fields incorrectly logged as failed uploads

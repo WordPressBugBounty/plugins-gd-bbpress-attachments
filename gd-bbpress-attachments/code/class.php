@@ -225,6 +225,12 @@ class GDATTCore {
 	public function is_right_size( $file, $forum_id = 0 ) : bool {
 		$forum_id = $forum_id == 0 ? bbp_get_forum_id() : $forum_id;
 
+		/**
+		 * Filters the maximum attachment size allowed for a forum, in kilobytes.
+		 *
+		 * @param int|string $file_size Maximum attachment size in kilobytes.
+		 * @param int $forum_id Forum ID.
+		 */
 		$file_size = apply_filters( 'd4p_bbpressattchment_max_file_size', $this->get_file_size( false, $forum_id ), $forum_id );
 
 		return $file["size"] < $file_size * 1024;
@@ -247,6 +253,11 @@ class GDATTCore {
 			}
 		}
 
+		/**
+		 * Filters whether the current user is allowed to upload attachments.
+		 *
+		 * @param bool $allowed Whether the current user has permission to upload attachments.
+		 */
 		return (bool) apply_filters( 'd4p_bbpressattchment_is_user_allowed', $allowed );
 	}
 
@@ -260,6 +271,11 @@ class GDATTCore {
 			$value = $meta['hide_from_visitors'];
 		}
 
+		/**
+		 * Filters whether attachments are hidden from logged-out visitors.
+		 *
+		 * @param bool $hidden Whether attachments are hidden from logged-out visitors.
+		 */
 		return (bool) apply_filters( 'd4p_bbpressattchment_is_hidden_from_visitors', $value == 1 );
 	}
 }

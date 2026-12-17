@@ -38,6 +38,9 @@ if ( ! function_exists( 'gdbbx_fs' ) ) {
 	}
 
 	gdbbx_fs();
+	/**
+	 * Fires after the Freemius SDK is initialized for the plugin.
+	 */
 	do_action( 'gdbbx_fs_loaded' );
 
 	function forumtoolbox_premium_support_forum_url( $support_forum_url ) : string {
